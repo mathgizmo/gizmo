@@ -20,7 +20,7 @@
     },
     "require-dev": {
         "symfony/css-selector": "~5.1.2",
-        "symfony/dom-crawler": "~5.1.2",
+        "symfony/dom-crawler": "~5.4.52",
         "filp/whoops": "~2.7.3"
     },
     "autoload": {
