@@ -1,0 +1,28 @@
+name: Clean up Dependabot PRs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  pull-requests: write
+
+jobs:
+  close-dependabot-prs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Close open Dependabot pull requests
+        env:
+          GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+        run: |
+          prs=$(gh pr list \
+            --repo "$GITHUB_REPOSITORY" \
+            --author "app/dependabot" \
+            --state open \
+            --json number \
+            --jq '.[].number')
+
+          for pr in $prs; do
+            gh pr close "$pr" \
+              --repo "$GITHUB_REPOSITORY" \
+              --comment "Closing this superseded Dependabot PR. Updates are now grouped and scheduled weekly."
+          done
