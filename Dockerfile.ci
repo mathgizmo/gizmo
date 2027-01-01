@@ -1,0 +1,13 @@
+FROM node:16.20.2-bullseye-slim
+
+WORKDIR /app/ci
+
+COPY ci/package*.json ./
+
+ENV npm_config_legacy_peer_deps=true
+
+RUN npm ci --ignore-scripts
+
+COPY ci/ ./
+
+CMD ["npm", "run", "build", "--", "--configuration=production"]

@@ -1,4 +1,15 @@
 services:
+  ci:
+    build:
+      context: .
+      dockerfile: Dockerfile.ci
+    container_name: gizmo_ci
+    volumes:
+      - ./ci:/app/ci
+      - ci_node_modules:/app/ci/node_modules
+    working_dir: /app/ci
+    command: npm run build -- --configuration=production
+
   web:
     build: .
     container_name: lamp_web
@@ -46,6 +57,7 @@ configs:
 
 volumes:
   db_data:
+  ci_node_modules:
 
 networks:
   lamp_network:

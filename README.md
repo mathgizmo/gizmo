@@ -12,6 +12,8 @@ We try to create the app that allow people to learn math.
 - Go to cloned directory
 - Build and start Docker containers:
 `docker-compose up -d --build`
+- Build the Angular app in its Node container:
+`docker-compose run --rm ci`
 - Restore test DB from dump:
 `docker exec -w /var/www/html/backup/dev_backup lamp_db ./do_restore_testDB.sh`
 - Run database migrations:

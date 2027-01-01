@@ -3,6 +3,8 @@ vendor/
 !.env.example
 !.gitignore
 !.htaccess
+!.github
+!.github/**
 
 jwt.php
 gizmo.code-workspace
